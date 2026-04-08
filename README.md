@@ -40,7 +40,7 @@ docker compose up --build
 
 ---
 
-## 🌐 Services
+## Services
 
 | Service    | URL                    |
 | ---------- | ---------------------- |
@@ -109,11 +109,19 @@ docker compose up --build
 ## ⚙️ Environment Variables
 
 ```
+# ── App ───────────────────────────────────────────────────────────
 NODE_ENV=development
 PORT=3000
 LOG_LEVEL=info
+SERVICE_NAME=my-express-app
+SERVICE_VERSION=1.0.0
 
-OTEL_EXPORTER_OTLP_ENDPOINT=http://collector:4318/v1/traces
+# ── OpenTelemetry ─────────────────────────────────────────────────
+OTEL_EXPORTER_OTLP_ENDPOINT=http://localhost:4318/v1/traces
+
+# ── Production (e.g. Grafana Cloud / Honeycomb / Datadog) ─────────
+# OTEL_EXPORTER_OTLP_ENDPOINT=https://otlp-gateway-prod.grafana.net/otlp/v1/traces
+# OTEL_EXPORTER_OTLP_HEADERS=Authorization=Basic <base64-token>
 ```
 
 ---
